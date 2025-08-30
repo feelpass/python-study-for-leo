@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>레슨 10: 딕셔너리</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📖 레슨 10: 딕셔너리 - 똑똑한 전화번호부</h1>
+        <p class="subtitle">이름으로 정보를 찾는 특별한 자료구조를 배워봐요!</p>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🔍</span>
+                <span>딕셔너리가 뭐예요?</span>
+            </div>
+            <div class="concept-description">
+                딕셔너리는 <strong>이름(키)으로 정보(값)를 찾을 수 있는 똑똑한 상자</strong>예요!<br>
+                마치 전화번호부에서 이름으로 전화번호를 찾듯이,<br>
+                리스트와 달리 순서 대신 의미 있는 이름으로 정보를 저장하고 찾을 수 있어요!
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🔨</span>
+                <span>딕셔너리 만들기</span>
+            </div>
+            <div class="concept-description">
+                딕셔너리는 중괄호 { }와 콜론 : 을 사용해서 만들어요!
+            </div>
+            <div class="code-example">
+                <span class="code-comment"># 전화번호부 만들기</span><br>
+                전화번호부 = {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"엄마"</span>: <span class="code-string">"010-1234-5678"</span>,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"아빠"</span>: <span class="code-string">"010-9876-5432"</span>,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"할머니"</span>: <span class="code-string">"010-1111-2222"</span><br>
+                }<br><br>
+                <span class="code-comment"># 학생 정보 만들기</span><br>
+                학생정보 = {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"이름"</span>: <span class="code-string">"철수"</span>,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"나이"</span>: 10,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"학년"</span>: 4,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"좋아하는과목"</span>: <span class="code-string">"수학"</span><br>
+                }<br><br>
+                <span class="code-keyword">print</span>(전화번호부[<span class="code-string">"엄마"</span>])  <span class="code-comment"># 010-1234-5678</span><br>
+                <span class="code-keyword">print</span>(학생정보[<span class="code-string">"이름"</span>])  <span class="code-comment"># 철수</span>
+            </div>
+        </div>
+        
+        <div class="example-box">
+            <div class="example-title">📌 딕셔너리 vs 리스트</div>
+            <ul style="padding-left: 20px;">
+                <li><strong>리스트</strong>: 순서로 찾기 [0, 1, 2, ...]</li>
+                <li><strong>딕셔너리</strong>: 이름(키)으로 찾기 {"이름": "값"}</li>
+                <li>리스트는 [ ], 딕셔너리는 { } 사용</li>
+                <li>딕셔너리는 순서가 없어요 (파이썬 3.7부터는 입력 순서 기억)</li>
+            </ul>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">➕</span>
+                <span>딕셔너리에 정보 추가/수정하기</span>
+            </div>
+            <div class="concept-description">
+                딕셔너리에 새로운 정보를 추가하거나 기존 정보를 바꿀 수 있어요!
+            </div>
+            <div class="code-example">
+                성적표 = {<span class="code-string">"수학"</span>: 90, <span class="code-string">"국어"</span>: 85}<br>
+                <span class="code-keyword">print</span>(성적표)  <span class="code-comment"># {'수학': 90, '국어': 85}</span><br><br>
+                <span class="code-comment"># 새 과목 추가</span><br>
+                성적표[<span class="code-string">"영어"</span>] = 88<br>
+                성적표[<span class="code-string">"과학"</span>] = 92<br>
+                <span class="code-keyword">print</span>(성적표)  <span class="code-comment"># {'수학': 90, '국어': 85, '영어': 88, '과학': 92}</span><br><br>
+                <span class="code-comment"># 기존 점수 수정</span><br>
+                성적표[<span class="code-string">"수학"</span>] = 95<br>
+                <span class="code-keyword">print</span>(성적표[<span class="code-string">"수학"</span>])  <span class="code-comment"># 95</span>
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">❌</span>
+                <span>딕셔너리에서 정보 제거하기</span>
+            </div>
+            <div class="concept-description">
+                필요 없는 정보는 제거할 수 있어요!
+            </div>
+            <div class="code-example">
+                동물사전 = {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"강아지"</span>: <span class="code-string">"멍멍"</span>,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"고양이"</span>: <span class="code-string">"야옹"</span>,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"소"</span>: <span class="code-string">"음메"</span><br>
+                }<br><br>
+                <span class="code-comment"># del로 삭제하기</span><br>
+                <span class="code-keyword">del</span> 동물사전[<span class="code-string">"소"</span>]<br>
+                <span class="code-keyword">print</span>(동물사전)  <span class="code-comment"># {'강아지': '멍멍', '고양이': '야옹'}</span><br><br>
+                <span class="code-comment"># pop()으로 삭제하면서 값 가져오기</span><br>
+                제거된_소리 = 동물사전.pop(<span class="code-string">"고양이"</span>)<br>
+                <span class="code-keyword">print</span>(제거된_소리)  <span class="code-comment"># 야옹</span><br>
+                <span class="code-keyword">print</span>(동물사전)  <span class="code-comment"># {'강아지': '멍멍'}</span>
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🔄</span>
+                <span>딕셔너리 반복하기</span>
+            </div>
+            <div class="concept-description">
+                딕셔너리의 모든 정보를 하나씩 처리할 수 있어요!
+            </div>
+            <div class="code-example">
+                과일가격 = {<span class="code-string">"사과"</span>: 1000, <span class="code-string">"바나나"</span>: 1500, <span class="code-string">"오렌지"</span>: 2000}<br><br>
+                <span class="code-comment"># 키(이름)만 반복</span><br>
+                <span class="code-keyword">for</span> 과일 <span class="code-keyword">in</span> 과일가격:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(과일)  <span class="code-comment"># 사과, 바나나, 오렌지</span><br><br>
+                <span class="code-comment"># 키와 값 함께 반복</span><br>
+                <span class="code-keyword">for</span> 과일, 가격 <span class="code-keyword">in</span> 과일가격.items():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(과일 + <span class="code-string">": "</span> + <span class="code-keyword">str</span>(가격) + <span class="code-string">"원"</span>)<br><br>
+                <span class="code-comment"># 값만 반복</span><br>
+                <span class="code-keyword">for</span> 가격 <span class="code-keyword">in</span> 과일가격.values():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-keyword">str</span>(가격) + <span class="code-string">"원"</span>)
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🛡️</span>
+                <span>안전하게 정보 가져오기</span>
+            </div>
+            <div class="concept-description">
+                없는 키를 찾으면 오류가 나요. 안전하게 확인하는 방법이 있어요!
+            </div>
+            <div class="code-example">
+                학생들 = {<span class="code-string">"철수"</span>: 90, <span class="code-string">"영희"</span>: 95, <span class="code-string">"민수"</span>: 88}<br><br>
+                <span class="code-comment"># 키가 있는지 확인하기</span><br>
+                <span class="code-keyword">if</span> <span class="code-string">"철수"</span> <span class="code-keyword">in</span> 학생들:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"철수의 점수: "</span> + <span class="code-keyword">str</span>(학생들[<span class="code-string">"철수"</span>]))<br><br>
+                <span class="code-comment"># get() 사용하기 (안전한 방법)</span><br>
+                지영점수 = 학생들.get(<span class="code-string">"지영"</span>, 0)  <span class="code-comment"># 없으면 0 반환</span><br>
+                <span class="code-keyword">print</span>(<span class="code-string">"지영의 점수: "</span> + <span class="code-keyword">str</span>(지영점수))  <span class="code-comment"># 0</span><br><br>
+                <span class="code-comment"># 기본값 지정하기</span><br>
+                수진점수 = 학생들.get(<span class="code-string">"수진"</span>, <span class="code-string">"점수 없음"</span>)<br>
+                <span class="code-keyword">print</span>(수진점수)  <span class="code-comment"># 점수 없음</span>
+            </div>
+        </div>
+        
+        <div class="try-it">
+            <h3>🚀 today 만들어볼 프로그램들</h3>
+            <ul>
+                <li>학생 성적 관리 시스템</li>
+                <li>영어-한국어 단어장</li>
+                <li>친구들 생일 달력</li>
+                <li>상품 가격 비교 프로그램</li>
+                <li>간단한 메모장 만들기</li>
+            </ul>
+        </div>
+        
+        <div class="important-box">
+            <h4>⚡ 꼭 기억하세요!</h4>
+            <p>
+                • 딕셔너리는 키(key)와 값(value)의 쌍으로 구성<br>
+                • 키는 중복될 수 없어요 (유일해야 함)<br>
+                • get() 메소드로 안전하게 값 가져오기<br>
+                • items(), keys(), values()로 반복 처리<br>
+                • in 키워드로 키 존재 여부 확인
+            </p>
+        </div>
+        
+        <div class="fun-fact">
+            <h3>재미있는 비유!</h3>
+            <p>
+                딕셔너리는 마치 마법의 보관함이에요! 🎒✨<br>
+                "수학 교과서"라고 말하면 수학책이 나오고,<br>
+                "필통"이라고 말하면 필통이 나와요!<br>
+                리스트처럼 "3번째 칸에 뭐가 있지?"가 아니라<br>
+                "수학책 어디 있지?"라고 물어볼 수 있는 똑똑한 가방이에요! 🎓
+            </p>
+        </div>
+        
+        <div class="nav-buttons">
+            <a href="lesson09.html" class="nav-button">← 이전 레슨</a>
+            <a href="lesson11.html" class="nav-button">다음 레슨 →</a>
+        </div>
+    </div>
+</body>
+</html>

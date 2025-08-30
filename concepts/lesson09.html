@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>레슨 9: 터틀 그래픽</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🐢 레슨 9: 터틀 그래픽 - 그림 그리는 turtle_pen</h1>
+        <p class="subtitle">귀여운 turtle_pen로 멋진 그림을 그려봐요!</p>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🎨</span>
+                <span>터틀 그래픽이 뭐예요?</span>
+            </div>
+            <div class="concept-description">
+                터틀 그래픽은 <strong>가상의 turtle_pen를 움직여서 그림을 그리는 프로그래밍</strong>이에요!<br>
+                turtle_pen에게 "앞으로 가", "오른쪽으로 돌아", "선을 그어" 같은 명령을 내려서<br>
+                컴퓨터 screen에 아름다운 그림을 만들 수 있어요!
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🚀</span>
+                <span>터틀 시작하기</span>
+            </div>
+            <div class="concept-description">
+                터틀을 사용하려면 먼저 turtle 모듈을 가져와야 해요!
+            </div>
+            <div class="code-example">
+                <span class="code-keyword">import</span> turtle<br><br>
+                <span class="code-comment"># 터틀 screen 만들기</span><br>
+                screen = turtle.Screen()<br>
+                screen.bgcolor(<span class="code-string">"lightblue"</span>)  <span class="code-comment"># 배경색 설정</span><br>
+                screen.title(<span class="code-string">"나의 터틀 그림"</span>)  <span class="code-comment"># 창 제목</span><br><br>
+                <span class="code-comment"># 터틀 만들기</span><br>
+                turtle_pen = turtle.Turtle()<br>
+                turtle_pen.shape(<span class="code-string">"turtle"</span>)  <span class="code-comment"># turtle_pen 모양</span><br>
+                turtle_pen.color(<span class="code-string">"green"</span>)  <span class="code-comment"># turtle_pen color</span>
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🏃</span>
+                <span>turtle_pen 움직이기</span>
+            </div>
+            <div class="concept-description">
+                turtle_pen에게 여러 가지 움직임을 명령할 수 있어요!
+            </div>
+            <div class="code-example">
+                <span class="code-comment"># 기본 이동 명령어들</span><br>
+                turtle_pen.forward(100)  <span class="code-comment"># 앞으로 100만큼</span><br>
+                turtle_pen.backward(50)  <span class="code-comment"># 뒤로 50만큼</span><br>
+                turtle_pen.right(90)  <span class="code-comment"># 오른쪽으로 90도 회전</span><br>
+                turtle_pen.left(45)  <span class="code-comment"># 왼쪽으로 45도 회전</span><br><br>
+                <span class="code-comment"># 짧은 이름으로도 사용 가능!</span><br>
+                turtle_pen.fd(100)  <span class="code-comment"># forward와 같음</span><br>
+                turtle_pen.bk(50)   <span class="code-comment"># backward와 같음</span><br>
+                turtle_pen.rt(90)   <span class="code-comment"># right와 같음</span><br>
+                turtle_pen.lt(45)   <span class="code-comment"># left와 같음</span>
+            </div>
+        </div>
+        
+        <div class="example-box">
+            <div class="example-title">📌 주요 터틀 명령어들</div>
+            <ul style="padding-left: 20px;">
+                <li><code>penup()</code> / <code>pu()</code> : 펜 들기 (그리지 않고 이동)</li>
+                <li><code>pendown()</code> / <code>pd()</code> : 펜 내리기 (그리면서 이동)</li>
+                <li><code>pensize(크기)</code> : 선 굵기 조정</li>
+                <li><code>pencolor("color")</code> : 선 color 변경</li>
+                <li><code>fillcolor("color")</code> : 채우기 color</li>
+                <li><code>speed(속도)</code> : turtle_pen 속도 (1~10, 0이 가장 빠름)</li>
+            </ul>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">⭐</span>
+                <span>별 그리기</span>
+            </div>
+            <div class="concept-description">
+                반복문을 사용해서 예쁜 별을 그려봐요!
+            </div>
+            <div class="code-example">
+                <span class="code-keyword">import</span> turtle<br><br>
+                <span class="code-keyword">def</span> 별그리기():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;turtle_pen = turtle.Turtle()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.color(<span class="code-string">"gold"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.speed(5)<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment"># 5각별 그리기</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-keyword">range</span>(5):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.forward(100)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.right(144)  <span class="code-comment"># 별의 각도</span><br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;turtle.done()  <span class="code-comment"># 창 열어두기</span>
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🌸</span>
+                <span>색칠하기와 도형 그리기</span>
+            </div>
+            <div class="concept-description">
+                도형 안을 예쁜 색으로 칠해봐요!
+            </div>
+            <div class="code-example">
+                <span class="code-keyword">def</span> 색칠한_사각형():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;turtle_pen = turtle.Turtle()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.color(<span class="code-string">"blue"</span>, <span class="code-string">"lightblue"</span>)  <span class="code-comment"># (선color, 채우기color)</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.speed(3)<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.begin_fill()  <span class="code-comment"># 색칠 시작</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-keyword">range</span>(4):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.forward(100)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.right(90)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.end_fill()  <span class="code-comment"># 색칠 끝</span><br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;turtle.done()<br><br>
+                <span class="code-keyword">def</span> 무지개_원():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;turtle_pen = turtle.Turtle()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;colors = [<span class="code-string">"red"</span>, <span class="code-string">"orange"</span>, <span class="code-string">"yellow"</span>, <span class="code-string">"green"</span>, <span class="code-string">"blue"</span>, <span class="code-string">"purple"</span>]<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">for</span> color <span class="code-keyword">in</span> colors:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.color(color)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.circle(50)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.right(60)
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🌺</span>
+                <span>복잡한 패턴 그리기</span>
+            </div>
+            <div class="concept-description">
+                반복문과 조건문을 조합해서 아름다운 패턴을 만들어봐요!
+            </div>
+            <div class="code-example">
+                <span class="code-keyword">def</span> 나선형_그리기():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;turtle_pen = turtle.Turtle()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.speed(0)  <span class="code-comment"># 최고 속도</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;colors = [<span class="code-string">"red"</span>, <span class="code-string">"blue"</span>, <span class="code-string">"green"</span>, <span class="code-string">"orange"</span>]<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-keyword">range</span>(100):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.color(colors[i % 4])  <span class="code-comment"># color 번갈아가며</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.forward(i * 2)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.right(91)<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;turtle.done()<br><br>
+                <span class="code-keyword">def</span> 꽃잎_그리기():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;turtle_pen = turtle.Turtle()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.color(<span class="code-string">"pink"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.speed(10)<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-keyword">range</span>(36):  <span class="code-comment"># 36개 꽃잎</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.circle(50)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turtle_pen.right(10)  <span class="code-comment"># 10도씩 회전</span>
+            </div>
+        </div>
+        
+        <div class="try-it">
+            <h3>🚀 오늘 그려볼 작품들</h3>
+            <ul>
+                <li>무지개 사각형 그리기</li>
+                <li>예쁜 꽃 패턴 만들기</li>
+                <li>나만의 로고 디자인</li>
+                <li>미로 그리기</li>
+                <li>프랙탈 나무 그리기</li>
+            </ul>
+        </div>
+        
+        <div class="important-box">
+            <h4>⚡ 터틀 그래픽 팁!</h4>
+            <p>
+                • 복잡한 그림은 함수로 나누어서 그리세요<br>
+                • penup()으로 이동, pendown()으로 그리기<br>
+                • speed(0)으로 빠르게, speed(1)로 천천히<br>
+                • turtle.done()으로 창을 열어두세요<br>
+                • 각도 계산을 정확히 해야 예쁜 도형이 나와요
+            </p>
+        </div>
+        
+        <div class="fun-fact">
+            <h3>재미있는 역사!</h3>
+            <p>
+                터틀 그래픽은 1967년에 시모어 페퍼트가 만들었어요! 🐢<br>
+                실제 로봇 turtle_pen가 바닥에서 움직이며 그림을 그렸답니다.<br>
+                아이들이 프로그래밍을 쉽게 배울 수 있도록 만든 거였어요!<br>
+                지금도 전 세계 어린이들이 터틀로 프로그래밍을 배우고 있어요! 🎨✨
+            </p>
+        </div>
+        
+        <div class="nav-buttons">
+            <a href="lesson08.html" class="nav-button">← 이전 레슨</a>
+            <a href="lesson10.html" class="nav-button">다음 레슨 →</a>
+        </div>
+    </div>
+</body>
+</html>

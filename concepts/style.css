@@ -1,0 +1,221 @@
+/* 파이썬 학습용 스타일 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #5a67d8;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 1.2em;
+    margin-bottom: 40px;
+}
+
+.concept-card {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px 0;
+    transition: transform 0.3s;
+}
+
+.concept-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.concept-title {
+    color: #4a5568;
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.concept-title .emoji {
+    font-size: 1.5em;
+    margin-right: 10px;
+}
+
+.concept-description {
+    color: #2d3748;
+    line-height: 1.8;
+    font-size: 1.1em;
+}
+
+.code-example {
+    background: #2d3748;
+    color: #48bb78;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 1.1em;
+    overflow-x: auto;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.code-comment {
+    color: #718096;
+}
+
+.code-string {
+    color: #f6e05e;
+}
+
+.code-keyword {
+    color: #ed8936;
+    font-weight: bold;
+}
+
+.example-box {
+    background: #fff;
+    border: 3px solid #5a67d8;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.example-title {
+    color: #5a67d8;
+    font-size: 1.3em;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.try-it {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 30px 0;
+}
+
+.try-it h3 {
+    font-size: 1.5em;
+    margin-bottom: 15px;
+}
+
+.try-it ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.try-it li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+.try-it li:before {
+    content: "✨ ";
+    font-size: 1.2em;
+}
+
+.important-box {
+    background: #fed7d7;
+    border-left: 5px solid #fc8181;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+
+.important-box h4 {
+    color: #c53030;
+    margin-bottom: 10px;
+}
+
+.fun-fact {
+    background: linear-gradient(135deg, #fbb6ce 0%, #f687b3 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 30px 0;
+    position: relative;
+}
+
+.fun-fact:before {
+    content: "🎈";
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-size: 2em;
+}
+
+.nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+}
+
+.nav-button {
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 1.1em;
+    transition: transform 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.nav-button:hover {
+    transform: scale(1.05);
+}
+
+.nav-button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 애니메이션 */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+.floating {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    .code-example {
+        font-size: 0.9em;
+        padding: 15px;
+    }
+}

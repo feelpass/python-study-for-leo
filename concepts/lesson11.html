@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>레슨 11: 파일 다루기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📁 레슨 11: 파일 다루기 - 정보를 저장하고 불러오기</h1>
+        <p class="subtitle">컴퓨터에 정보를 저장하고 나중에 다시 사용해보아요!</p>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">💾</span>
+                <span>파일이 뭐예요?</span>
+            </div>
+            <div class="concept-description">
+                파일은 <strong>컴퓨터에 정보를 저장하는 상자</strong>예요!<br>
+                마치 노트에 중요한 내용을 적어두고 나중에 다시 읽듯이,<br>
+                프로그램에서 만든 정보를 파일에 저장했다가 나중에 불러올 수 있어요!<br>
+                프로그램이 꺼져도 정보가 사라지지 않아요! 🎉
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">✏️</span>
+                <span>파일에 글쓰기</span>
+            </div>
+            <div class="concept-description">
+                <code>open()</code> 함수와 <code>write()</code> 메소드로 파일에 글을 쓸 수 있어요!
+            </div>
+            <div class="code-example">
+                <span class="code-comment"># 새 파일 만들어서 글쓰기</span><br>
+                파일 = <span class="code-keyword">open</span>(<span class="code-string">"내일기.txt"</span>, <span class="code-string">"w"</span>, encoding=<span class="code-string">"utf-8"</span>)<br>
+                파일.write(<span class="code-string">"오늘은 파이썬을 배웠다.\n"</span>)<br>
+                파일.write(<span class="code-string">"정말 재미있었다!\n"</span>)<br>
+                파일.close()  <span class="code-comment"># 파일 닫기 중요!</span><br><br>
+                <span class="code-comment"># 더 안전한 방법 (with 사용)</span><br>
+                <span class="code-keyword">with</span> <span class="code-keyword">open</span>(<span class="code-string">"내일기.txt"</span>, <span class="code-string">"w"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> 파일:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;파일.write(<span class="code-string">"오늘은 파이썬을 배웠다.\n"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;파일.write(<span class="code-string">"정말 재미있었다!\n"</span>)<br>
+                <span class="code-comment"># with를 사용하면 자동으로 파일이 닫혀요!</span>
+            </div>
+        </div>
+        
+        <div class="example-box">
+            <div class="example-title">📌 파일 모드 (mode) 설명</div>
+            <ul style="padding-left: 20px;">
+                <li><code>"w"</code> : 쓰기 모드 (기존 내용 지우고 새로 쓰기)</li>
+                <li><code>"r"</code> : 읽기 모드 (파일 내용 읽어오기)</li>
+                <li><code>"a"</code> : 추가 모드 (기존 내용 뒤에 추가)</li>
+                <li><code>encoding="utf-8"</code> : 한글 깨짐 방지</li>
+            </ul>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">📖</span>
+                <span>파일 읽기</span>
+            </div>
+            <div class="concept-description">
+                저장된 파일의 내용을 읽어올 수 있어요!
+            </div>
+            <div class="code-example">
+                <span class="code-comment"># 파일 전체 읽기</span><br>
+                <span class="code-keyword">with</span> <span class="code-keyword">open</span>(<span class="code-string">"내일기.txt"</span>, <span class="code-string">"r"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> 파일:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;내용 = 파일.read()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(내용)<br><br>
+                <span class="code-comment"># 한 줄씩 읽기</span><br>
+                <span class="code-keyword">with</span> <span class="code-keyword">open</span>(<span class="code-string">"내일기.txt"</span>, <span class="code-string">"r"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> 파일:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">for</span> 줄 <span class="code-keyword">in</span> 파일:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"줄: "</span> + 줄.strip())  <span class="code-comment"># strip()으로 줄바꿈 제거</span><br><br>
+                <span class="code-comment"># 모든 줄을 리스트로 읽기</span><br>
+                <span class="code-keyword">with</span> <span class="code-keyword">open</span>(<span class="code-string">"내일기.txt"</span>, <span class="code-string">"r"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> 파일:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;모든줄 = 파일.readlines()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(모든줄)  <span class="code-comment"># ['오늘은...\n', '정말...\n']</span>
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">📝</span>
+                <span>파일에 내용 추가하기</span>
+            </div>
+            <div class="concept-description">
+                기존 파일에 새로운 내용을 추가할 수 있어요!
+            </div>
+            <div class="code-example">
+                <span class="code-comment"># 파일 끝에 내용 추가</span><br>
+                <span class="code-keyword">with</span> <span class="code-keyword">open</span>(<span class="code-string">"내일기.txt"</span>, <span class="code-string">"a"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> 파일:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;파일.write(<span class="code-string">"내일도 더 열심히 해야지!\n"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;파일.write(<span class="code-string">"파이썬 최고! 🐍\n"</span>)<br><br>
+                <span class="code-comment"># 여러 줄 한번에 쓰기</span><br>
+                추가내용 = [<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"오늘 배운 것:\n"</span>,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"1. 파일 읽기\n"</span>,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"2. 파일 쓰기\n"</span>,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"3. 파일 추가하기\n"</span><br>
+                ]<br><br>
+                <span class="code-keyword">with</span> <span class="code-keyword">open</span>(<span class="code-string">"학습노트.txt"</span>, <span class="code-string">"w"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> 파일:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;파일.writelines(추가내용)
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🛡️</span>
+                <span>파일 오류 처리하기</span>
+            </div>
+            <div class="concept-description">
+                파일이 없거나 문제가 있을 때 오류를 처리해요!
+            </div>
+            <div class="code-example">
+                <span class="code-keyword">def</span> 안전한_파일읽기(filename):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">try</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">with</span> <span class="code-keyword">open</span>(filename, <span class="code-string">"r"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> 파일:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;내용 = 파일.read()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> 내용<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">except</span> FileNotFoundError:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"파일을 찾을 수 없어요!"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-string">""</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">except</span> Exception <span class="code-keyword">as</span> e:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"오류가 발생했어요: "</span> + <span class="code-keyword">str</span>(e))<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-string">""</span><br><br>
+                <span class="code-comment"># 사용 예제</span><br>
+                내용 = 안전한_파일읽기(<span class="code-string">"없는파일.txt"</span>)<br>
+                <span class="code-keyword">if</span> 내용:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(내용)<br>
+                <span class="code-keyword">else</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"파일을 읽을 수 없습니다."</span>)
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">📊</span>
+                <span>실용적인 파일 활용 예제</span>
+            </div>
+            <div class="concept-description">
+                파일을 활용한 유용한 프로그램을 만들어봐요!
+            </div>
+            <div class="code-example">
+                <span class="code-keyword">def</span> 성적관리시스템():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment"># 성적 저장하기</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;성적들 = {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"철수"</span>: [90, 85, 92],<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"영희"</span>: [95, 88, 91],<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"민수"</span>: [87, 92, 89]<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">with</span> <span class="code-keyword">open</span>(<span class="code-string">"성적표.txt"</span>, <span class="code-string">"w"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> 파일:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;파일.write(<span class="code-string">"=== 성적표 ===\n"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">for</span> 이름, 점수목록 <span class="code-keyword">in</span> 성적들.items():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;평균 = <span class="code-keyword">sum</span>(점수목록) / <span class="code-keyword">len</span>(점수목록)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;파일.write(<span class="code-keyword">f</span><span class="code-string">"{이름}: {점수목록} (평균: {평균:.1f})\n"</span>)<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"성적표가 파일에 저장되었습니다!"</span>)<br><br>
+                <span class="code-keyword">def</span> 할일목록_관리():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;할일들 = []<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">while</span> True:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;명령 = <span class="code-keyword">input</span>(<span class="code-string">"할일 추가(a), 목록 보기(l), 저장(s), 종료(q): "</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> 명령 == <span class="code-string">"a"</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;할일 = <span class="code-keyword">input</span>(<span class="code-string">"할일을 입력하세요: "</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;할일들.append(할일)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">elif</span> 명령 == <span class="code-string">"s"</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">with</span> <span class="code-keyword">open</span>(<span class="code-string">"할일목록.txt"</span>, <span class="code-string">"w"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> 파일:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">for</span> i, 할일 <span class="code-keyword">in</span> <span class="code-keyword">enumerate</span>(할일들, 1):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;파일.write(<span class="code-keyword">f</span><span class="code-string">"{i}. {할일}\n"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"할일목록이 저장되었습니다!"</span>)
+            </div>
+        </div>
+        
+        <div class="try-it">
+            <h3>🚀 오늘 만들어볼 프로그램들</h3>
+            <ul>
+                <li>개인 일기장 프로그램</li>
+                <li>친구들 전화번호 저장하기</li>
+                <li>단어장 만들기 (영어-한국어)</li>
+                <li>가계부 프로그램</li>
+                <li>퀴즈 문제 저장 프로그램</li>
+            </ul>
+        </div>
+        
+        <div class="important-box">
+            <h4>⚡ 파일 다루기 주의사항!</h4>
+            <p>
+                • 파일 사용 후에는 반드시 close() 하거나 with 사용<br>
+                • 한글 사용 시 encoding="utf-8" 꼭 지정<br>
+                • 파일이 없을 때의 오류 처리하기<br>
+                • "w" 모드는 기존 내용을 지우니까 주의!<br>
+                • 파일 경로와 이름을 정확히 입력하세요
+            </p>
+        </div>
+        
+        <div class="fun-fact">
+            <h3>재미있는 사실!</h3>
+            <p>
+                컴퓨터의 모든 정보는 파일 형태로 저장되어요! 📁<br>
+                여러분이 보는 사진, 동영상, 음악, 게임까지도 모두 파일이에요!<br>
+                텍스트 파일(.txt)은 가장 기본적인 파일 형태로,<br>
+                메모장으로도 열어볼 수 있어요!<br>
+                파일을 다루는 기술은 모든 프로그래밍의 기초랍니다! 🌟
+            </p>
+        </div>
+        
+        <div class="nav-buttons">
+            <a href="lesson10.html" class="nav-button">← 이전 레슨</a>
+            <a href="lesson12.html" class="nav-button">다음 레슨 →</a>
+        </div>
+    </div>
+</body>
+</html>

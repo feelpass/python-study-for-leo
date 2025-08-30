@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>레슨 12: 최종 프로젝트</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🏆 레슨 12: 최종 프로젝트 - 나만의 프로그램 완성하기</h1>
+        <p class="subtitle">지금까지 배운 모든 것을 활용해서 멋진 프로그램을 만들어봐요!</p>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🎯</span>
+                <span>최종 프로젝트란?</span>
+            </div>
+            <div class="concept-description">
+                최종 프로젝트는 <strong>지금까지 배운 모든 파이썬 지식을 조합해서 완성된 프로그램</strong>을 만드는 거예요!<br>
+                변수, 조건문, 반복문, 리스트, 함수, 딕셔너리, 파일 처리까지<br>
+                모든 개념을 활용해서 실제로 쓸 수 있는 유용한 프로그램을 완성해봐요!
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">📋</span>
+                <span>프로젝트 아이디어들</span>
+            </div>
+            <div class="concept-description">
+                여러분이 choice할 수 있는 프로젝트 아이디어들이에요!
+            </div>
+            <div class="code-example">
+                <span class="code-comment"># 1. 개인 다이어리 프로그램</span><br>
+                - 날짜별 일기 작성/읽기<br>
+                - mood score 기록<br>
+                - 월별/연도별 검색<br>
+                - 통계 (평균 mood score 등)<br><br>
+                <span class="code-comment"># 2. 학급 성적 관리 시스템</span><br>
+                - 학생 정보 입력/수정<br>
+                - 과목별 score 관리<br>
+                - 평균 계산 및 등급 매기기<br>
+                - 성적표 파일로 저장<br><br>
+                <span class="code-comment"># 3. 미니 게임 모음</span><br>
+                - 여러 게임을 choice할 수 있는 메뉴<br>
+                - score 기록 및 랭킹<br>
+                - 게임 기록 파일 저장<br>
+                - 사용자별 통계
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🏗️</span>
+                <span>프로젝트 1: 개인 다이어리 프로그램</span>
+            </div>
+            <div class="concept-description">
+                날짜별로 일기를 쓰고 읽을 수 있는 프로그램을 만들어봐요!
+            </div>
+            <div class="code-example">
+                <span class="code-keyword">import</span> datetime<br>
+                <span class="code-keyword">import</span> os<br><br>
+                <span class="code-keyword">class</span> 다이어리:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">def</span> __init__(self):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.diary_folder = <span class="code-string">"내일기"</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> <span class="code-keyword">not</span> os.path.exists(self.diary_folder):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;os.makedirs(self.diary_folder)<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">def</span> 일기쓰기(self):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;today = datetime.date.today()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;filename = <span class="code-keyword">f</span><span class="code-string">"{self.diary_folder}/{today}.txt"</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-keyword">f</span><span class="code-string">"=== {today} 일기 쓰기 ==="</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;moodscore = <span class="code-keyword">int</span>(<span class="code-keyword">input</span>(<span class="code-string">"today mood score (1-10): "</span>))<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;title = <span class="code-keyword">input</span>(<span class="code-string">"일기 title: "</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"일기 내용을 입력하세요 (완료하려면 '끝' 입력):"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;contents = []<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">while</span> True:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;line = <span class="code-keyword">input</span>()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> line == <span class="code-string">"끝"</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">break</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;contents.append(line)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">with</span> <span class="code-keyword">open</span>(filename, <span class="code-string">"w"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> f:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f.write(<span class="code-keyword">f</span><span class="code-string">"날짜: {today}\n"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f.write(<span class="code-keyword">f</span><span class="code-string">"moodscore: {moodscore}/10\n"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f.write(<span class="code-keyword">f</span><span class="code-string">"title: {title}\n"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f.write(<span class="code-string">"---\n"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f.write(<span class="code-string">"\n"</span>.join(contents))<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"일기가 저장되었습니다! ✨"</span>)
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🎮</span>
+                <span>프로젝트 2: 미니 게임 센터</span>
+            </div>
+            <div class="concept-description">
+                여러 게임을 즐길 수 있는 게임 센터를 만들어봐요!
+            </div>
+            <div class="code-example">
+                <span class="code-keyword">import</span> random<br>
+                <span class="code-keyword">import</span> json<br><br>
+                <span class="code-keyword">class</span> 게임센터:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">def</span> __init__(self):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.score파일 = <span class="code-string">"게임score.json"</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.score기록 = self.score불러오기()<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">def</span> 메인메뉴(self):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">while</span> True:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"\n🎮 === 미니 게임 센터 === 🎮"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"1. 숫자 맞추기 게임"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"2. 단어 맞추기 게임"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"3. 계산 퀴즈 게임"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"4. score 현황 보기"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"5. 나가기"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;choice = <span class="code-keyword">input</span>(<span class="code-string">"게임을 choice하세요 (1-5): "</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> choice == <span class="code-string">"1"</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;score = self.숫자맞추기게임()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">elif</span> choice == <span class="code-string">"2"</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;score = self.단어맞추기게임()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">elif</span> choice == <span class="code-string">"5"</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"게임센터를 나갑니다. 안녕히 가세요! 👋"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">break</span><br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">def</span> 숫자맞추기게임(self):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"\n🔢 숫자 맞추기 게임!"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;answer = random.randint(1, 100)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;attempts = 0<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;max_attempts = 7<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">while</span> attempts < max_attempts:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;guess = <span class="code-keyword">int</span>(<span class="code-keyword">input</span>(<span class="code-keyword">f</span><span class="code-string">"숫자를 맞춰보세요 (남은 기회: {max_attempts-attempts}): "</span>))<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;attempts += 1<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> guess == answer:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;score = (max_attempts - attempts + 1) * 100<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-keyword">f</span><span class="code-string">"🎉 answer! {attempts}번 만에 맞췄어요! score: {score}"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.score기록[<span class="code-string">"숫자맞추기"</span>].append(score)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> score<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">elif</span> guess < answer:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"더 큰 숫자예요!"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">else</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"더 작은 숫자예요!"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-keyword">f</span><span class="code-string">"😢 아쉽네요! answer은 {answer}이었어요."</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> 0
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">📚</span>
+                <span>프로젝트 3: 스마트 단어장</span>
+            </div>
+            <div class="concept-description">
+                영어 단어를 저장하고 퀴즈로 외울 수 있는 단어장을 만들어봐요!
+            </div>
+            <div class="code-example">
+                <span class="code-keyword">import</span> random<br>
+                <span class="code-keyword">import</span> json<br>
+                <span class="code-keyword">from</span> datetime <span class="code-keyword">import</span> datetime<br><br>
+                <span class="code-keyword">class</span> 스마트단어장:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">def</span> __init__(self):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.단어파일 = <span class="code-string">"단어장.json"</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.단어들 = self.단어불러오기()<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">def</span> 단어추가(self):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"\n📝 새 단어 추가하기"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;영어단어 = <span class="code-keyword">input</span>(<span class="code-string">"영어 단어: "</span>).lower()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;한글뜻 = <span class="code-keyword">input</span>(<span class="code-string">"한글 뜻: "</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;예문 = <span class="code-keyword">input</span>(<span class="code-string">"예문 (choice사항): "</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.단어들[영어단어] = {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"뜻"</span>: 한글뜻,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"예문"</span>: 예문,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"추가날짜"</span>: datetime.now().strftime(<span class="code-string">"%Y-%m-%d"</span>),<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"answer횟수"</span>: 0,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"총문제수"</span>: 0<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.단어저장()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-keyword">f</span><span class="code-string">"✅ '{영어단어}' 단어가 추가되었습니다!"</span>)<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">def</span> 단어퀴즈(self):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> <span class="code-keyword">not</span> self.단어들:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"단어장이 비어있습니다! 먼저 단어를 추가해주세요."</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"\n🎯 단어 퀴즈 시작!"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;문제수 = <span class="code-keyword">min</span>(10, <span class="code-keyword">len</span>(self.단어들))<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;퀴즈단어들 = random.sample(<span class="code-keyword">list</span>(self.단어들.keys()), 문제수)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;answer수 = 0<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">for</span> i, 단어 <span class="code-keyword">in</span> <span class="code-keyword">enumerate</span>(퀴즈단어들, 1):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-keyword">f</span><span class="code-string">"\n문제 {i}/{문제수}"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-keyword">f</span><span class="code-string">"'{단어}'의 뜻은?"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;답안 = <span class="code-keyword">input</span>(<span class="code-string">"답: "</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;answer = self.단어들[단어][<span class="code-string">"뜻"</span>]<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> 답안 == answer:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"🎉 answer!"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;answer수 += 1<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.단어들[단어][<span class="code-string">"answer횟수"</span>] += 1<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">else</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-keyword">f</span><span class="code-string">"❌ 틀렸습니다. answer: {answer}"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.단어들[단어][<span class="code-string">"총문제수"</span>] += 1<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-keyword">f</span><span class="code-string">"\n📊 결과: {answer수}/{문제수} answer!"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.단어저장()
+            </div>
+        </div>
+        
+        <div class="example-box">
+            <div class="example-title">🏆 성공적인 프로젝트를 위한 팁</div>
+            <ul style="padding-left: 20px;">
+                <li><strong>계획 세우기</strong>: 무엇을 만들지 명확히 정하기</li>
+                <li><strong>단계별 개발</strong>: 작은 기능부터 하나씩 완성</li>
+                <li><strong>테스트하기</strong>: 각 기능이 제대로 동작하는지 확인</li>
+                <li><strong>오류 처리</strong>: 사용자가 잘못 입력해도 프로그램이 종료되지 않게</li>
+                <li><strong>사용자 경험</strong>: 쉽고 직관적인 메뉴와 안내</li>
+            </ul>
+        </div>
+        
+        <div class="try-it">
+            <h3>🚀 프로젝트 완성 단계</h3>
+            <ul>
+                <li><strong>1단계</strong>: 프로젝트 주제 choice하기</li>
+                <li><strong>2단계</strong>: 필요한 기능 목록 만들기</li>
+                <li><strong>3단계</strong>: 기본 구조 만들기</li>
+                <li><strong>4단계</strong>: 핵심 기능 구현하기</li>
+                <li><strong>5단계</strong>: 파일 저장/불러오기 추가</li>
+                <li><strong>6단계</strong>: 오류 처리 및 개선</li>
+                <li><strong>7단계</strong>: 최종 테스트 및 완성</li>
+            </ul>
+        </div>
+        
+        <div class="important-box">
+            <h4>⚡ 프로젝트 체크리스트!</h4>
+            <p>
+                • 모든 기능이 정상적으로 작동하나요?<br>
+                • 사용자가 쉽게 사용할 수 있나요?<br>
+                • 잘못된 입력에도 프로그램이 멈추지 않나요?<br>
+                • 데이터가 파일에 잘 저장되나요?<br>
+                • 친구나 가족이 사용해봐도 괜찮을까요?
+            </p>
+        </div>
+        
+        <div class="fun-fact">
+            <h3>축하합니다! 🎉</h3>
+            <p>
+                여러분은 이제 진짜 프로그래머가 되었어요! 🎓✨<br>
+                파이썬의 기본기를 모두 익혔고, 실제로 동작하는 프로그램을 만들 수 있게 되었어요!<br>
+                이제 시작일 뿐이에요. 계속 새로운 것들을 배우고 도전해보세요!<br><br>
+                <strong>파이썬은 여러분의 꿈을 실현할 수 있는 강력한 도구가 될 거예요! 🚀💻</strong>
+            </p>
+        </div>
+        
+        <div class="nav-buttons">
+            <a href="lesson11.html" class="nav-button">← 이전 레슨</a>
+            <a href="index.html" class="nav-button">🏠 목록으로</a>
+        </div>
+    </div>
+</body>
+</html>

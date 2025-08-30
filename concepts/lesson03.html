@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>레슨 3: 입력받기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>💬 레슨 3: 입력받기 - 컴퓨터와 대화해요</h1>
+        <p class="subtitle">사용자로부터 정보를 받아보아요!</p>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🎤</span>
+                <span>입력이 뭐예요?</span>
+            </div>
+            <div class="concept-description">
+                <strong>input()</strong>은 사용자가 키보드로 입력한 내용을 받아오는 마법의 명령어예요!<br>
+                마치 친구에게 "이름이 뭐야?"라고 묻고 대답을 기다리는 것처럼,<br>
+                컴퓨터가 우리에게 질문하고 답변을 기다려요!
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">⌨️</span>
+                <span>input() 사용하기</span>
+            </div>
+            <div class="concept-description">
+                input()을 사용하면 사용자가 입력한 내용을 변수에 저장할 수 있어요!
+            </div>
+            <div class="code-example">
+                name = <span class="code-keyword">input</span>(<span class="code-string">"이름을 입력하세요: "</span>)<br>
+                <span class="code-keyword">print</span>(<span class="code-string">"안녕하세요, "</span> + name + <span class="code-string">"님!"</span>)<br><br>
+                <span class="code-comment"># 실행하면:</span><br>
+                <span class="code-comment"># 이름을 입력하세요: 철수</span><br>
+                <span class="code-comment"># 안녕하세요, 철수님!</span>
+            </div>
+        </div>
+        
+        <div class="example-box">
+            <div class="example-title">📌 중요한 규칙들</div>
+            <ul style="padding-left: 20px;">
+                <li>input()으로 받은 값은 항상 <strong>글자(문자열)</strong>예요</li>
+                <li>숫자를 입력받으려면 <code>int(input())</code>를 사용해요</li>
+                <li>괄호 안에 질문을 써서 사용자에게 안내해요</li>
+                <li>입력받은 값을 변수에 저장해서 사용해요</li>
+            </ul>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🔢</span>
+                <span>숫자 입력받기</span>
+            </div>
+            <div class="concept-description">
+                숫자로 계산하려면 <code>int()</code>를 사용해서 글자를 숫자로 바꿔야 해요!
+            </div>
+            <div class="code-example">
+                age = <span class="code-keyword">int</span>(<span class="code-keyword">input</span>(<span class="code-string">"나이를 입력하세요: "</span>))<br>
+                next_year_age = age + 1<br>
+                <span class="code-keyword">print</span>(<span class="code-string">"내년에는 "</span> + <span class="code-keyword">str</span>(next_year_age) + <span class="code-string">"살이에요!"</span>)<br><br>
+                <span class="code-comment"># 10을 입력하면:</span><br>
+                <span class="code-comment"># 내년에는 11살이에요!</span>
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🔗</span>
+                <span>글자 연결하기</span>
+            </div>
+            <div class="concept-description">
+                <code>+</code> 기호를 사용해서 글자들을 연결할 수 있어요!
+            </div>
+            <div class="code-example">
+                last_name = <span class="code-keyword">input</span>(<span class="code-string">"성을 입력하세요: "</span>)<br>
+                name = <span class="code-keyword">input</span>(<span class="code-string">"이름을 입력하세요: "</span>)<br>
+                full_name = last_name + name<br>
+                <span class="code-keyword">print</span>(<span class="code-string">"안녕하세요, "</span> + full_name + <span class="code-string">"님!"</span>)
+            </div>
+        </div>
+        
+        <div class="try-it">
+            <h3>🚀 오늘 배울 것들</h3>
+            <ul>
+                <li>input()로 이름 입력받기</li>
+                <li>숫자 입력받고 계산하기</li>
+                <li>여러 정보 입력받아서 인사말 만들기</li>
+                <li>간단한 대화 프로그램 만들기</li>
+                <li>나이 계산기 만들기</li>
+            </ul>
+        </div>
+        
+        <div class="important-box">
+            <h4>⚡ 꼭 기억하세요!</h4>
+            <p>
+                • input()으로 받은 값은 항상 글자예요<br>
+                • 숫자 계산을 하려면 int()를 사용하세요<br>
+                • 숫자를 글자와 연결할 때는 str()을 사용하세요<br>
+                • 질문을 명확하게 써서 사용자가 이해하기 쉽게 하세요
+            </p>
+        </div>
+        
+        <div class="fun-fact">
+            <h3>재미있는 사실!</h3>
+            <p>
+                옛날 컴퓨터는 천공카드라는 종이에 구멍을 뚫어서 정보를 입력했어요! 📇<br>
+                지금은 키보드로 쉽게 입력할 수 있어서 정말 편리해졌죠!<br>
+                여러분이 만든 프로그램도 사용자와 대화할 수 있어요! 🤖💬
+            </p>
+        </div>
+        
+        <div class="nav-buttons">
+            <a href="lesson02.html" class="nav-button">← 이전 레슨</a>
+            <a href="lesson04.html" class="nav-button">다음 레슨 →</a>
+        </div>
+    </div>
+</body>
+</html>

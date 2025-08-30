@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>레슨 5: 반복문</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 레슨 5: 반복문 - 똑같은 일 자동으로 하기</h1>
+        <p class="subtitle">지루한 반복 작업을 컴퓨터가 대신 해줘요!</p>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🎡</span>
+                <span>반복문이 뭐예요?</span>
+            </div>
+            <div class="concept-description">
+                반복문은 <strong>같은 일을 여러 번 자동으로</strong> 해주는 마법의 명령어예요!<br>
+                마치 자동세탁기가 빨래를 여러 번 돌리듯이,<br>
+                프로그램도 원하는 만큼 같은 작업을 반복할 수 있어요!
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🔢</span>
+                <span>for문 - 정해진 횟수만큼 반복</span>
+            </div>
+            <div class="concept-description">
+                <code>for</code>문은 정해진 횟수만큼 반복할 때 사용해요!
+            </div>
+            <div class="code-example">
+                <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-keyword">range</span>(5):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"안녕하세요!"</span>)<br><br>
+                <span class="code-comment"># result: "안녕하세요!"가 5번 출력돼요!</span><br><br>
+                <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-keyword">range</span>(1, 6):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(i)<br>
+                <span class="code-comment"># result: 1, 2, 3, 4, 5가 출력돼요!</span>
+            </div>
+        </div>
+        
+        <div class="example-box">
+            <div class="example-title">📌 range() 함수 사용법</div>
+            <ul style="padding-left: 20px;">
+                <li><code>range(5)</code> : 0부터 4까지 (5번)</li>
+                <li><code>range(1, 6)</code> : 1부터 5까지 (5번)</li>
+                <li><code>range(0, 10, 2)</code> : 0, 2, 4, 6, 8 (2씩 증가)</li>
+                <li><code>range(10, 0, -1)</code> : 10부터 1까지 거꾸로</li>
+            </ul>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">♾️</span>
+                <span>while문 - 조건이 맞는 동안 반복</span>
+            </div>
+            <div class="concept-description">
+                <code>while</code>문은 조건이 참인 동안 계속 반복해요!
+            </div>
+            <div class="code-example">
+                number = 1<br>
+                <span class="code-keyword">while</span> number <= 5:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"현재 number는 "</span> + <span class="code-keyword">str</span>(number))<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;number = number + 1<br><br>
+                <span class="code-comment"># 1부터 5까지 출력하고 멈춰요!</span>
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🎯</span>
+                <span>구구table_num 만들기</span>
+            </div>
+            <div class="concept-description">
+                반복문을 사용해서 구구table_num을 쉽게 만들 수 있어요!
+            </div>
+            <div class="code-example">
+                table_num = <span class="code-keyword">int</span>(<span class="code-keyword">input</span>(<span class="code-string">"몇 table_num을 출력할까요? "</span>))<br><br>
+                <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-keyword">range</span>(1, 10):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;result = table_num * i<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-keyword">str</span>(table_num) + <span class="code-string">" x "</span> + <span class="code-keyword">str</span>(i) + <span class="code-string">" = "</span> + <span class="code-keyword">str</span>(result))
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🛑</span>
+                <span>break와 continue</span>
+            </div>
+            <div class="concept-description">
+                반복을 멈추거나 건너뛸 수도 있어요!
+            </div>
+            <div class="code-example">
+                <span class="code-comment"># break - 반복 중table_num</span><br>
+                <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-keyword">range</span>(10):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> i == 5:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">break</span>  <span class="code-comment"># 5가 되면 멈춤</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(i)<br><br>
+                <span class="code-comment"># continue - 이번 차례 건너뛰기</span><br>
+                <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-keyword">range</span>(5):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> i == 2:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">continue</span>  <span class="code-comment"># 2는 건너뛰기</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(i)  <span class="code-comment"># 0,1,3,4 출력</span>
+            </div>
+        </div>
+        
+        <div class="try-it">
+            <h3>🚀 오늘 배울 것들</h3>
+            <ul>
+                <li>1부터 100까지 더하기</li>
+                <li>구구table_num 출력 프로그램</li>
+                <li>별 모양 출력하기</li>
+                <li>number 맞추기 게임 (반복)</li>
+                <li>카운트다운 프로그램 만들기</li>
+            </ul>
+        </div>
+        
+        <div class="important-box">
+            <h4>⚡ 꼭 기억하세요!</h4>
+            <p>
+                • for문은 정해진 횟수, while문은 조건에 따라<br>
+                • 반복문 뒤에도 콜론(:)과 들여쓰기 필요<br>
+                • while문 사용할 때는 무한반복 주의!<br>
+                • break는 반복 중table_num, continue는 건너뛰기
+            </p>
+        </div>
+        
+        <div class="fun-fact">
+            <h3>재미있는 사실!</h3>
+            <p>
+                컴퓨터는 1초에 수억 번의 계산을 할 수 있어요! ⚡<br>
+                만약 우리가 1부터 1000까지 손으로 더한다면 몇 분이 걸릴까요?<br>
+                하지만 컴퓨터는 반복문으로 0.001초 만에 끝낼 수 있어요!<br>
+                반복문의 힘이 정말 대table_num하죠! 🚀
+            </p>
+        </div>
+        
+        <div class="nav-buttons">
+            <a href="lesson04.html" class="nav-button">← 이전 레슨</a>
+            <a href="lesson06.html" class="nav-button">다음 레슨 →</a>
+        </div>
+    </div>
+</body>
+</html>

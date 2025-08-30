@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>레슨 7: 함수</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🏭 레슨 7: 함수 - 나만의 명령어 만들기</h1>
+        <p class="subtitle">자주 사용하는 코드를 편리한 명령어로 만들어보아요!</p>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">⚙️</span>
+                <span>함수가 뭐예요?</span>
+            </div>
+            <div class="concept-description">
+                함수는 <strong>자주 사용하는 코드를 하나의 명령어로 만든 것</strong>이에요!<br>
+                마치 믹서기처럼 과일을 넣으면 주스가 나오듯이,<br>
+                정보를 넣으면 원하는 result가 나오는 특별한 상자예요!
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🛠️</span>
+                <span>함수 만들기</span>
+            </div>
+            <div class="concept-description">
+                <code>def</code> 키워드를 사용해서 함수를 만들어요!
+            </div>
+            <div class="code-example">
+                <span class="code-keyword">def</span> greet():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"안녕하세요!"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"파이썬 공부 재미있죠?"</span>)<br><br>
+                <span class="code-comment"># 함수 사용하기</span><br>
+                greet()  <span class="code-comment"># 함수 실행!</span><br>
+                greet()  <span class="code-comment"># 또 실행!</span>
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">📥</span>
+                <span>매개변수 - 함수에게 정보 전달하기</span>
+            </div>
+            <div class="concept-description">
+                함수에게 정보를 전달해서 더 유용하게 만들 수 있어요!
+            </div>
+            <div class="code-example">
+                <span class="code-keyword">def</span> personal_greet(name):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"안녕하세요, "</span> + name + <span class="code-string">"님!"</span>)<br><br>
+                <span class="code-keyword">def</span> calculator(number1, number2):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;result = number1 + number2<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-keyword">str</span>(number1) + <span class="code-string">" + "</span> + <span class="code-keyword">str</span>(number2) + <span class="code-string">" = "</span> + <span class="code-keyword">str</span>(result))<br><br>
+                <span class="code-comment"># 함수 사용하기</span><br>
+                personal_greet(<span class="code-string">"철수"</span>)<br>
+                calculator(5, 3)
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">📤</span>
+                <span>return - result값 돌려주기</span>
+            </div>
+            <div class="concept-description">
+                함수가 계산한 result를 돌려받고 싶을 때는 <code>return</code>을 사용해요!
+            </div>
+            <div class="code-example">
+                <span class="code-keyword">def</span> add_numbers(a, b):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;result = a + b<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> result<br><br>
+                <span class="code-keyword">def</span> make_greeting(name):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;message = <span class="code-string">"안녕하세요, "</span> + name + <span class="code-string">"님! 좋은 하루 되세요!"</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> message<br><br>
+                <span class="code-comment"># 함수 사용하기</span><br>
+                answer = add_numbers(10, 20)<br>
+                <span class="code-keyword">print</span>(answer)  <span class="code-comment"># 30</span><br><br>
+                greeting = make_greeting(<span class="code-string">"영희"</span>)<br>
+                <span class="code-keyword">print</span>(greeting)
+            </div>
+        </div>
+        
+        <div class="example-box">
+            <div class="example-title">📌 함수의 장점</div>
+            <ul style="padding-left: 20px;">
+                <li><strong>재사용</strong>: 한 번 만들면 계속 사용 가능</li>
+                <li><strong>정리</strong>: 코드가 깔끔하고 읽기 쉬워짐</li>
+                <li><strong>수정 편리</strong>: 한 곳만 고치면 모든 곳에 적용</li>
+                <li><strong>협업</strong>: 다른 사람이 만든 함수도 사용 가능</li>
+            </ul>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🎲</span>
+                <span>실용적인 함수 예제</span>
+            </div>
+            <div class="concept-description">
+                실생활에서 유용한 함수들을 만들어봐요!
+            </div>
+            <div class="code-example">
+                <span class="code-keyword">def</span> convert_temperature(celsius):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;fahrenheit = celsius * 9/5 + 32<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> fahrenheit<br><br>
+                <span class="code-keyword">def</span> calculate_average(scores):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;total = <span class="code-keyword">sum</span>(scores)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;average = total / <span class="code-keyword">len</span>(scores)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> average<br><br>
+                <span class="code-comment"># 사용 예제</span><br>
+                fahrenheit_temp = convert_temperature(25)<br>
+                <span class="code-keyword">print</span>(<span class="code-string">"25도는 fahrenheit "</span> + <span class="code-keyword">str</span>(fahrenheit_temp) + <span class="code-string">"도예요"</span>)<br><br>
+                my_scores = [90, 85, 92, 88]<br>
+                average_score = calculate_average(my_scores)<br>
+                <span class="code-keyword">print</span>(<span class="code-string">"average 점수: "</span> + <span class="code-keyword">str</span>(average_score))
+            </div>
+        </div>
+        
+        <div class="try-it">
+            <h3>🚀 오늘 배울 것들</h3>
+            <ul>
+                <li>자기소개 함수 만들기</li>
+                <li>calculator 함수 만들기 (사칙연산)</li>
+                <li>별 모양 그리기 함수</li>
+                <li>비밀번호 체크 함수</li>
+                <li>간단한 게임 함수 만들기</li>
+            </ul>
+        </div>
+        
+        <div class="important-box">
+            <h4>⚡ 꼭 기억하세요!</h4>
+            <p>
+                • 함수 정의할 때 def 키워드와 콜론(:) 사용<br>
+                • 함수 내용은 들여쓰기(4칸) 필수<br>
+                • 함수를 사용할 때는 name() 형태로 호출<br>
+                • return이 없으면 None을 반환해요
+            </p>
+        </div>
+        
+        <div class="fun-fact">
+            <h3>재미있는 비유!</h3>
+            <p>
+                함수는 마치 요리 레시피와 같아요! 👩‍🍳<br>
+                재료(매개변수)를 넣고 레시피(함수)를 따라하면<br>
+                맛있는 요리(result값)가 나와요!<br>
+                한 번 레시피를 만들어두면 언제든지 같은 요리를 만들 수 있죠!
+            </p>
+        </div>
+        
+        <div class="nav-buttons">
+            <a href="lesson06.html" class="nav-button">← 이전 레슨</a>
+            <a href="lesson08.html" class="nav-button">다음 레슨 →</a>
+        </div>
+    </div>
+</body>
+</html>

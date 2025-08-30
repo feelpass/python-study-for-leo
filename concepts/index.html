@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 파이썬 학습 여행</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .lesson-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .lesson-card:hover {
+            transform: translateY(-10px);
+            border-color: #5a67d8;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .lesson-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        
+        .lesson-emoji {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        .lesson-title {
+            font-size: 1.2em;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .lesson-desc {
+            color: #718096;
+            font-size: 0.9em;
+        }
+        
+        .progress-bar {
+            background: #e2e8f0;
+            height: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #48bb78 0%, #38a169 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="floating">🐍 파이썬 학습 여행</h1>
+        <p class="subtitle">유성이와 아빠가 함께하는 재미있는 코딩 모험!</p>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress">0 / 12 완료</div>
+        </div>
+        
+        <div class="lesson-grid">
+            <a href="lesson01.html" class="lesson-card">
+                <div class="lesson-number">1</div>
+                <div class="lesson-emoji">👋</div>
+                <div class="lesson-title">안녕, 파이썬!</div>
+                <div class="lesson-desc">첫 프로그램 만들기</div>
+            </a>
+            
+            <a href="lesson02.html" class="lesson-card">
+                <div class="lesson-number">2</div>
+                <div class="lesson-emoji">📦</div>
+                <div class="lesson-title">변수 마법상자</div>
+                <div class="lesson-desc">정보를 저장하는 방법</div>
+            </a>
+            
+            <a href="lesson03.html" class="lesson-card">
+                <div class="lesson-number">3</div>
+                <div class="lesson-emoji">💬</div>
+                <div class="lesson-title">컴퓨터와 대화</div>
+                <div class="lesson-desc">입력받기와 출력하기</div>
+            </a>
+            
+            <a href="lesson04.html" class="lesson-card">
+                <div class="lesson-number">4</div>
+                <div class="lesson-emoji">🤔</div>
+                <div class="lesson-title">만약에... 라면?</div>
+                <div class="lesson-desc">조건문으로 판단하기</div>
+            </a>
+            
+            <a href="lesson05.html" class="lesson-card">
+                <div class="lesson-number">5</div>
+                <div class="lesson-emoji">🔄</div>
+                <div class="lesson-title">반복의 마법</div>
+                <div class="lesson-desc">같은 일을 여러 번</div>
+            </a>
+            
+            <a href="lesson06.html" class="lesson-card">
+                <div class="lesson-number">6</div>
+                <div class="lesson-emoji">📚</div>
+                <div class="lesson-title">리스트 보물상자</div>
+                <div class="lesson-desc">여러 개를 한 번에</div>
+            </a>
+            
+            <a href="lesson07.html" class="lesson-card">
+                <div class="lesson-number">7</div>
+                <div class="lesson-emoji">🔧</div>
+                <div class="lesson-title">나만의 명령어</div>
+                <div class="lesson-desc">함수 만들기</div>
+            </a>
+            
+            <a href="lesson08.html" class="lesson-card">
+                <div class="lesson-number">8</div>
+                <div class="lesson-emoji">🎮</div>
+                <div class="lesson-title">게임 만들기</div>
+                <div class="lesson-desc">숫자 맞추기 게임</div>
+            </a>
+            
+            <a href="lesson09.html" class="lesson-card">
+                <div class="lesson-number">9</div>
+                <div class="lesson-emoji">🐢</div>
+                <div class="lesson-title">터틀 그래픽</div>
+                <div class="lesson-desc">그림 그리기</div>
+            </a>
+            
+            <a href="lesson10.html" class="lesson-card">
+                <div class="lesson-number">10</div>
+                <div class="lesson-emoji">📖</div>
+                <div class="lesson-title">딕셔너리</div>
+                <div class="lesson-desc">이름표가 있는 상자</div>
+            </a>
+            
+            <a href="lesson11.html" class="lesson-card">
+                <div class="lesson-number">11</div>
+                <div class="lesson-emoji">💾</div>
+                <div class="lesson-title">파일 다루기</div>
+                <div class="lesson-desc">저장하고 불러오기</div>
+            </a>
+            
+            <a href="lesson12.html" class="lesson-card">
+                <div class="lesson-number">12</div>
+                <div class="lesson-emoji">🎊</div>
+                <div class="lesson-title">최종 프로젝트</div>
+                <div class="lesson-desc">나만의 프로그램</div>
+            </a>
+        </div>
+        
+        <div class="fun-fact" id="random-fact">
+            <h3>🎈 재미있는 사실!</h3>
+            <p>파이썬(Python)이라는 이름은 뱀이 아니라 "Monty Python's Flying Circus"라는 코미디 쇼에서 따왔어요!</p>
+        </div>
+    </div>
+    
+    <script src="fun-facts.js"></script>
+    <script>
+        // 진행률 표시 (localStorage 활용)
+        let completed = localStorage.getItem('completedLessons') || 0;
+        let progressBar = document.getElementById('progress');
+        let percentage = (completed / 12) * 100;
+        progressBar.style.width = percentage + '%';
+        progressBar.textContent = completed + ' / 12 완료';
+    </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>레슨 6: 리스트</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📝 레슨 6: 리스트 - 여러 개를 한 번에 담는 상자</h1>
+        <p class="subtitle">많은 정보를 체계적으로 정리해보아요!</p>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">📦</span>
+                <span>리스트가 뭐예요?</span>
+            </div>
+            <div class="concept-description">
+                리스트는 <strong>여러 개의 값을 순서대로 담을 수 있는 특별한 상자</strong>예요!<br>
+                마치 필통 안에 연필, 지우개, 자를 차례대로 넣어두는 것처럼,<br>
+                하나의 변수에 많은 정보를 저장할 수 있어요!
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🔨</span>
+                <span>리스트 만들기</span>
+            </div>
+            <div class="concept-description">
+                리스트는 대괄호 [ ]를 사용해서 만들어요!
+            </div>
+            <div class="code-example">
+                fruits = [<span class="code-string">"사과"</span>, <span class="code-string">"바나나"</span>, <span class="code-string">"오렌지"</span>]<br>
+                numbers = [1, 3, 5, 7, 9]<br>
+                empty_list = []<br><br>
+                <span class="code-keyword">print</span>(fruits)  <span class="code-comment"># ['사과', '바나나', '오렌지']</span><br>
+                <span class="code-keyword">print</span>(numbers[0])  <span class="code-comment"># 1 (첫 번째 항목)</span>
+            </div>
+        </div>
+        
+        <div class="example-box">
+            <div class="example-title">📌 리스트 인덱스 (위치 번호)</div>
+            <ul style="padding-left: 20px;">
+                <li>리스트의 첫 번째 항목은 <strong>0번</strong>부터 시작해요</li>
+                <li><code>리스트[0]</code> : 첫 번째 항목</li>
+                <li><code>리스트[1]</code> : 두 번째 항목</li>
+                <li><code>리스트[-1]</code> : 마지막 항목</li>
+                <li><code>리스트[-2]</code> : 뒤에서 두 번째 항목</li>
+            </ul>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">➕</span>
+                <span>리스트에 항목 추가하기</span>
+            </div>
+            <div class="concept-description">
+                <code>append()</code>를 사용해서 리스트 끝에 새로운 항목을 추가할 수 있어요!
+            </div>
+            <div class="code-example">
+                animals = [<span class="code-string">"강아지"</span>, <span class="code-string">"고양이"</span>]<br>
+                <span class="code-keyword">print</span>(animals)  <span class="code-comment"># ['강아지', '고양이']</span><br><br>
+                animals.append(<span class="code-string">"토끼"</span>)<br>
+                <span class="code-keyword">print</span>(animals)  <span class="code-comment"># ['강아지', '고양이', '토끼']</span><br><br>
+                animals.insert(1, <span class="code-string">"햄스터"</span>)  <span class="code-comment"># 1번 위치에 삽입</span><br>
+                <span class="code-keyword">print</span>(animals)  <span class="code-comment"># ['강아지', '햄스터', '고양이', '토끼']</span>
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">❌</span>
+                <span>리스트에서 항목 제거하기</span>
+            </div>
+            <div class="concept-description">
+                필요 없는 항목은 제거할 수 있어요!
+            </div>
+            <div class="code-example">
+                colors = [<span class="code-string">"빨강"</span>, <span class="code-string">"파랑"</span>, <span class="code-string">"노랑"</span>, <span class="code-string">"초록"</span>]<br><br>
+                colors.remove(<span class="code-string">"파랑"</span>)  <span class="code-comment"># "파랑" 제거</span><br>
+                <span class="code-keyword">print</span>(colors)  <span class="code-comment"># ['빨강', '노랑', '초록']</span><br><br>
+                removed_color = colors.pop()  <span class="code-comment"># 마지막 항목 제거하고 반환</span><br>
+                <span class="code-keyword">print</span>(removed_color)  <span class="code-comment"># 초록</span><br>
+                <span class="code-keyword">print</span>(colors)  <span class="code-comment"># ['빨강', '노랑']</span>
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🔄</span>
+                <span>리스트와 반복문</span>
+            </div>
+            <div class="concept-description">
+                리스트의 모든 항목을 하나씩 처리할 때 반복문을 사용해요!
+            </div>
+            <div class="code-example">
+                students = [<span class="code-string">"철수"</span>, <span class="code-string">"영희"</span>, <span class="code-string">"민수"</span>, <span class="code-string">"지영"</span>]<br><br>
+                <span class="code-comment"># 방법 1: 직접 반복</span><br>
+                <span class="code-keyword">for</span> student <span class="code-keyword">in</span> students:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"안녕하세요, "</span> + student + <span class="code-string">"님!"</span>)<br><br>
+                <span class="code-comment"># 방법 2: 인덱스와 함께</span><br>
+                <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-keyword">range</span>(<span class="code-keyword">len</span>(students)):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-keyword">str</span>(i+1) + <span class="code-string">"번: "</span> + students[i])
+            </div>
+        </div>
+        
+        <div class="try-it">
+            <h3>🚀 오늘 배울 것들</h3>
+            <ul>
+                <li>친구들 이름 리스트 만들기</li>
+                <li>점수 리스트로 평균 계산하기</li>
+                <li>쇼핑 목록 관리 프로그램</li>
+                <li>숫자 리스트에서 최대값/최소값 찾기</li>
+                <li>단어 맞추기 게임 만들기</li>
+            </ul>
+        </div>
+        
+        <div class="important-box">
+            <h4>⚡ 꼭 기억하세요!</h4>
+            <p>
+                • 리스트의 인덱스는 0부터 시작해요<br>
+                • append()는 끝에 추가, insert()는 원하는 위치에 삽입<br>
+                • len()으로 리스트 길이를 알 수 있어요<br>
+                • 리스트는 수정 가능해요 (값을 바꿀 수 있음)
+            </p>
+        </div>
+        
+        <div class="fun-fact">
+            <h3>재미있는 비유!</h3>
+            <p>
+                리스트는 마치 기차와 같아요! 🚂<br>
+                각 칸(인덱스)에는 승객(데이터)이 타고 있고,<br>
+                필요하면 새로운 칸을 추가하거나 제거할 수 있어요!<br>
+                그리고 기차표 번호처럼 각 칸에는 번호가 매겨져 있죠! 🎫
+            </p>
+        </div>
+        
+        <div class="nav-buttons">
+            <a href="lesson05.html" class="nav-button">← 이전 레슨</a>
+            <a href="lesson07.html" class="nav-button">다음 레슨 →</a>
+        </div>
+    </div>
+</body>
+</html>

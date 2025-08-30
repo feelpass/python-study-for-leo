@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>레슨 4: 조건문</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🤔 레슨 4: 조건문 - 선택의 갈래길</h1>
+        <p class="subtitle">상황에 따라 다른 행동을 하게 만들어봐요!</p>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🛤️</span>
+                <span>조건문이 뭐예요?</span>
+            </div>
+            <div class="concept-description">
+                조건문은 <strong>"만약에~라면"</strong>이라는 상황을 만들어주는 명령어예요!<br>
+                마치 갈래길에서 어느 길로 갈지 선택하는 것처럼,<br>
+                조건에 따라 다른 일을 하도록 프로그램을 만들 수 있어요!
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🚦</span>
+                <span>if문 - 기본 조건문</span>
+            </div>
+            <div class="concept-description">
+                <code>if</code>는 "만약에"라는 뜻이에요. 조건이 맞으면 코드를 실행해요!
+            </div>
+            <div class="code-example">
+                나이 = <span class="code-keyword">int</span>(<span class="code-keyword">input</span>(<span class="code-string">"나이를 입력하세요: "</span>))<br><br>
+                <span class="code-keyword">if</span> 나이 >= 10:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"와! 벌써 10살이 넘었구나!"</span>)<br><br>
+                <span class="code-comment"># 10살 이상이면 메시지가 나타나요!</span>
+            </div>
+        </div>
+        
+        <div class="example-box">
+            <div class="example-title">📌 비교 연산자들</div>
+            <ul style="padding-left: 20px;">
+                <li><code>==</code> : 같다 (나이 == 10)</li>
+                <li><code>!=</code> : 다르다 (나이 != 10)</li>
+                <li><code>></code> : 크다 (나이 > 10)</li>
+                <li><code><</code> : 작다 (나이 < 10)</li>
+                <li><code>>=</code> : 크거나 같다 (나이 >= 10)</li>
+                <li><code><=</code> : 작거나 같다 (나이 <= 10)</li>
+            </ul>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🔄</span>
+                <span>else문 - 그렇지 않으면</span>
+            </div>
+            <div class="concept-description">
+                조건이 맞지 않을 때는 어떻게 할까요? <code>else</code>를 사용하면 돼요!
+            </div>
+            <div class="code-example">
+                score = <span class="code-keyword">int</span>(<span class="code-keyword">input</span>(<span class="code-string">"시험 점수를 입력하세요: "</span>))<br><br>
+                <span class="code-keyword">if</span> score >= 80:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"잘했어요! 🎉"</span>)<br>
+                <span class="code-keyword">else</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"다음번엔 더 열심히 해봐요! 💪"</span>)
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🌈</span>
+                <span>elif문 - 여러 조건 만들기</span>
+            </div>
+            <div class="concept-description">
+                여러 개의 조건을 만들고 싶을 때는 <code>elif</code>를 사용해요!
+            </div>
+            <div class="code-example">
+                temperature = <span class="code-keyword">int</span>(<span class="code-keyword">input</span>(<span class="code-string">"오늘 기온을 입력하세요: "</span>))<br><br>
+                <span class="code-keyword">if</span> temperature >= 30:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"너무 더워요! 🥵"</span>)<br>
+                <span class="code-keyword">elif</span> temperature >= 20:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"날씨가 좋아요! 😊"</span>)<br>
+                <span class="code-keyword">elif</span> temperature >= 10:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"조금 쌀쌀해요! 🧥"</span>)<br>
+                <span class="code-keyword">else</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"너무 추워요! 🥶"</span>)
+            </div>
+        </div>
+        
+        <div class="try-it">
+            <h3>🚀 오늘 배울 것들</h3>
+            <ul>
+                <li>나이에 따른 메시지 출력하기</li>
+                <li>점수로 등급 매기기</li>
+                <li>날씨 프로그램 만들기</li>
+                <li>홀수/짝수 판별하기</li>
+                <li>간단한 게임 만들기 (숫자 맞추기)</li>
+            </ul>
+        </div>
+        
+        <div class="important-box">
+            <h4>⚡ 꼭 기억하세요!</h4>
+            <p>
+                • 조건문 뒤에는 콜론(:)을 꼭 써요<br>
+                • 실행할 코드는 들여쓰기(4칸 띄우기)를 해야 해요<br>
+                • 비교할 때는 ==를 사용해요 (=가 아니라!)<br>
+                • elif는 여러 개 쓸 수 있어요
+            </p>
+        </div>
+        
+        <div class="fun-fact">
+            <h3>재미있는 비유!</h3>
+            <p>
+                조건문은 마치 마법의 분류모자 같아요! 🎩✨<br>
+                "만약 용감하다면 그리핀도르!"<br>
+                "만약 똑똑하다면 래번클로!"<br>
+                프로그램도 조건에 따라 다른 길로 안내해줄 수 있어요!
+            </p>
+        </div>
+        
+        <div class="nav-buttons">
+            <a href="lesson03.html" class="nav-button">← 이전 레슨</a>
+            <a href="lesson05.html" class="nav-button">다음 레슨 →</a>
+        </div>
+    </div>
+</body>
+</html>

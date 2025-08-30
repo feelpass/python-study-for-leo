@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>레슨 8: 게임 만들기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 레슨 8: 게임 만들기 - 재미있는 프로그램 만들기</h1>
+        <p class="subtitle">지금까지 배운 것들로 신나는 게임을 만들어봐요!</p>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🎯</span>
+                <span>게임 프로그래밍이란?</span>
+            </div>
+            <div class="concept-description">
+                게임 프로그래밍은 <strong>지금까지 배운 모든 개념을 조합해서 재미있는 프로그램</strong>을 만드는 거예요!<br>
+                변수, 조건문, 반복문, 리스트, 함수를 모두 사용해서<br>
+                user와 상호작용하는 즐거운 게임을 만들 수 있어요!
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🎲</span>
+                <span>랜덤(random) - 운빨 요소 추가하기</span>
+            </div>
+            <div class="concept-description">
+                게임에 재미를 더하려면 예측할 수 없는 요소가 필요해요! <code>random</code> 모듈을 사용하면 됩니다.
+            </div>
+            <div class="code-example">
+                <span class="code-keyword">import</span> random<br><br>
+                <span class="code-comment"># 1부터 6까지 랜덤 숫자 (dice)</span><br>
+                dice = random.randint(1, 6)<br>
+                <span class="code-keyword">print</span>(<span class="code-string">"dice: "</span> + <span class="code-keyword">str</span>(dice))<br><br>
+                <span class="code-comment"># 리스트에서 랜덤하게 선택</span><br>
+                animals = [<span class="code-string">"강아지"</span>, <span class="code-string">"고양이"</span>, <span class="code-string">"토끼"</span>, <span class="code-string">"햄스터"</span>]<br>
+                random_animal = random.choice(animals)<br>
+                <span class="code-keyword">print</span>(<span class="code-string">"오늘의 동물: "</span> + random_animal)
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🔍</span>
+                <span>숫자 맞추기 게임</span>
+            </div>
+            <div class="concept-description">
+                computer가 생각한 숫자를 맞추는 클래식 게임을 만들어봐요!
+            </div>
+            <div class="code-example">
+                <span class="code-keyword">import</span> random<br><br>
+                <span class="code-keyword">def</span> number_guessing_game():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;answer = random.randint(1, 100)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;attempts = 0<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"1부터 100까지 숫자를 생각했어요!"</span>)<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">while</span> True:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;guess = <span class="code-keyword">int</span>(<span class="code-keyword">input</span>(<span class="code-string">"숫자를 맞춰보세요: "</span>))<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;attempts += 1<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> guess == answer:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"answer! "</span> + <span class="code-keyword">str</span>(attempts) + <span class="code-string">"번 만에 맞췄어요!"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">break</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">elif</span> guess < answer:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"더 큰 숫자예요!"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">else</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"더 작은 숫자예요!"</span>)
+            </div>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">✂️</span>
+                <span>rock_paper_scissors 게임</span>
+            </div>
+            <div class="concept-description">
+                computer와 rock_paper_scissors 대결을 해봐요!
+            </div>
+            <div class="code-example">
+                <span class="code-keyword">import</span> random<br><br>
+                <span class="code-keyword">def</span> rock_paper_scissors():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;choices = [<span class="code-string">"가위"</span>, <span class="code-string">"바위"</span>, <span class="code-string">"보"</span>]<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;computer = random.choice(choices)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;user = <span class="code-keyword">input</span>(<span class="code-string">"가위, 바위, 보 중 선택하세요: "</span>)<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"computer: "</span> + computer)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"user: "</span> + user)<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> computer == user:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"무승부!"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">elif</span> (user == <span class="code-string">"가위"</span> <span class="code-keyword">and</span> computer == <span class="code-string">"보"</span>) <span class="code-keyword">or</span> \<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(user == <span class="code-string">"바위"</span> <span class="code-keyword">and</span> computer == <span class="code-string">"가위"</span>) <span class="code-keyword">or</span> \<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(user == <span class="code-string">"보"</span> <span class="code-keyword">and</span> computer == <span class="code-string">"바위"</span>):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"당신이 이겼어요! 🎉"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">else</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"computer가 이겼어요! 😅"</span>)
+            </div>
+        </div>
+        
+        <div class="example-box">
+            <div class="example-title">🎮 게임 만들기 팁</div>
+            <ul style="padding-left: 20px;">
+                <li><strong>user 경험</strong>: 명확한 안내 메시지 제공</li>
+                <li><strong>오류 처리</strong>: 잘못된 입력에 대한 대응</li>
+                <li><strong>재시작 기능</strong>: "다시 하시겠습니까?" 옵션</li>
+                <li><strong>점수 시스템</strong>: 승패나 점수 기록하기</li>
+                <li><strong>재미 요소</strong>: 이모지, 사운드 효과(print로 표현)</li>
+            </ul>
+        </div>
+        
+        <div class="concept-card">
+            <div class="concept-title">
+                <span class="emoji">🏪</span>
+                <span>단어 맞추기 게임</span>
+            </div>
+            <div class="concept-description">
+                letter를 하나씩 맞춰서 단어를 완성하는 게임이에요!
+            </div>
+            <div class="code-example">
+                <span class="code-keyword">def</span> word_guessing_game():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;words = [<span class="code-string">"파이썬"</span>, <span class="code-string">"computer"</span>, <span class="code-string">"프로그래밍"</span>]<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;answer_word = random.choice(words)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;guessed_letters = []<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;chances = 6<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">while</span> chances > 0:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;current_state = <span class="code-string">""</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">for</span> letter <span class="code-keyword">in</span> answer_word:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> letter <span class="code-keyword">in</span> guessed_letters:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;current_state += letter<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">else</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;current_state += <span class="code-string">"_"</span><br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"현재: "</span> + current_state)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"남은 chances: "</span> + <span class="code-keyword">str</span>(chances))<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> <span class="code-string">"_"</span> <span class="code-keyword">not in</span> current_state:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"축하합니다! answer은 '"</span> + answer_word + <span class="code-string">"'이에요!"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span>
+            </div>
+        </div>
+        
+        <div class="try-it">
+            <h3>🚀 오늘 만들어볼 게임들</h3>
+            <ul>
+                <li>숫자 맞추기 게임 (업그레이드 버전)</li>
+                <li>rock_paper_scissors 토너먼트</li>
+                <li>단어 맞추기 게임</li>
+                <li>dice 게임 (큰 숫자 이기기)</li>
+                <li>퀴즈 게임 만들기</li>
+            </ul>
+        </div>
+        
+        <div class="important-box">
+            <h4>⚡ 게임 만들기 체크리스트!</h4>
+            <p>
+                • 게임 규칙을 명확하게 설명하기<br>
+                • 잘못된 입력에 대한 처리하기<br>
+                • 게임 종료 조건 정하기<br>
+                • 다시 하기 기능 추가하기<br>
+                • 재미있는 메시지와 이모지 사용하기
+            </p>
+        </div>
+        
+        <div class="fun-fact">
+            <h3>재미있는 사실!</h3>
+            <p>
+                세계 최초의 computer 게임은 1958년에 만들어진 "Tennis for Two"예요! 🎾<br>
+                오실로스코프라는 장치를 사용해서 테니스 게임을 만들었죠.<br>
+                지금 우리가 간단한 코드로 만드는 게임들도<br>
+                그때부터 시작된 게임의 역사에 함께하고 있는 거예요! 🎮✨
+            </p>
+        </div>
+        
+        <div class="nav-buttons">
+            <a href="lesson07.html" class="nav-button">← 이전 레슨</a>
+            <a href="lesson09.html" class="nav-button">다음 레슨 →</a>
+        </div>
+    </div>
+</body>
+</html>
